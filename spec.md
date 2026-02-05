@@ -26,12 +26,19 @@ An Alexa skill for caregivers to voice-log health information for household memb
 
 ### Account Linking
 - **Approach:** Not required for MVP
-- **Email Configuration:** Voice-based setup with verification
-  1. User says: "Set my email to john@example.com"
-  2. Skill sends 6-digit verification code to that address via SES
-  3. User confirms: "My code is 1 2 3 4 5 6"
-  4. Email is stored in config only after verification
-- **Rationale:** Avoids OAuth complexity while ensuring email ownership
+
+### Email Configuration (Cascading Strategy)
+1. **Try Alexa Permissions First:**
+   - Request Customer Contact permission (`alexa::profile:email:read`)
+   - Use `upsServiceClient.getProfileEmail()` to retrieve Amazon account email
+   - If granted and email exists, use automatically (no verification needed - Amazon already verified)
+2. **Fallback to Manual Verification:**
+   - If permission denied or no email on file, prompt: "I couldn't get your email automatically. What email should I send reports to?"
+   - User says: "john@example.com"
+   - Skill sends 6-digit verification code via SES
+   - User confirms: "My code is 1 2 3 4 5 6"
+   - Email stored only after verification
+- **Rationale:** Smooth UX when permissions granted; secure fallback otherwise
 
 ### Data Isolation
 - All DynamoDB queries are partitioned by household ID
@@ -85,6 +92,7 @@ When a seizure is logged, Alexa follows up with:
 - **Context Expiry:** If >30 minutes since last entry, ask "Who is this for?" rather than assuming
 - **One-Shot Mode:** Person must be specified in utterance; if missing, prompt for clarification
 - **Confirmation Override:** In verbose mode, every confirmation includes person name ("Logged Mom's temperature")
+- **High-Severity Events:** Falls and seizures always require explicit name confirmation, even if context is set ("I heard a fall. Is this for Mom?")
 
 ---
 
@@ -163,7 +171,9 @@ When a seizure is logged, Alexa follows up with:
   - Full readback: "Logged: Mom's blood pressure 120 over 80 at 3:15 PM"
   - Brief: "Got it" or "Logged"
 - **Contextual Override:** More detailed confirmation for concerning values regardless of setting
-- **One-Shot Mode:** Always brief confirmation
+- **One-Shot Mode:** Brief but always includes parsed values for verification
+  - Example: "Logged 120 over 80" (not just "Logged")
+  - Rationale: User needs confirmation that numbers were heard correctly without needing full verbosity
 
 ---
 
@@ -221,15 +231,25 @@ When a seizure is logged, Alexa follows up with:
 ## Reports
 
 ### Format
-- **Type:** PDF email attachment
-- **Email Content:** Minimal (Subject: "Care Log Report - [Date Range]", body: "Report attached")
+- **Type:** PDF document
+- **Email Content:** Minimal (Subject: "Care Log Report - [Date Range]")
+
+### Delivery Method (Security Options)
+| Method | Security | Implementation |
+|--------|----------|----------------|
+| **S3 Signed URL (Recommended)** | High | PDF uploaded to S3, email contains time-limited link (24hr expiry) |
+| Direct Attachment | Lower | PDF attached to email (sits unencrypted in inbox) |
+
+- **Default:** S3 Signed URL for better security
+- Email body: "Your Care Log report is ready. [View Report](signed-url) - This link expires in 24 hours."
+- **Rationale:** Health data should not sit unencrypted in email inboxes; signed URLs force TLS and auto-expire
 
 ### Content
 - **MVP:** Everyone gets same report format
 - **Future:** Configurable sections per care team member
 - **Visualizations:** Charts included if sufficient data exists, skipped if sparse
 
-### Delivery
+### Delivery Trigger
 - **Trigger:** On-demand only via voice command
 - **Time Range:** Natural language ("Send last week's report", "Send report for the past 3 days")
 - **Recipients:** Single email address in MVP (care team sharing deferred)
@@ -332,18 +352,23 @@ On first invocation, skill guides through minimum setup:
 │                 │     │    (Python)     │     │                 │
 └─────────────────┘     └────────┬────────┘     └─────────────────┘
                                  │
-                                 ▼
-                        ┌─────────────────┐
-                        │   SES (Email)   │
-                        │  + ReportLab    │
-                        └─────────────────┘
+                    ┌────────────┼────────────┐
+                    ▼            ▼            ▼
+           ┌──────────────┐ ┌────────┐ ┌─────────────┐
+           │  ReportLab   │ │   S3   │ │     SES     │
+           │ (PDF Gen)    │ │ (PDFs) │ │   (Email)   │
+           └──────────────┘ └────────┘ └─────────────┘
+                                 │            │
+                                 └─────┬──────┘
+                                       ▼
+                              Signed URL in Email
 ```
 
 ### AWS Services
 - Lambda (Python runtime)
 - DynamoDB (log storage, configuration)
 - SES (email delivery)
-- S3 (PDF storage before sending - optional)
+- S3 (PDF storage with signed URL generation for secure report delivery)
 
 ### Deployment
 - SAM (Serverless Application Model)
@@ -492,7 +517,7 @@ Alexa: "Logged seizure for Mom - 2 minutes, severity 3."
 ### Report Request
 ```
 User: "Alexa, ask Care Log to send last week's report"
-Alexa: "Sending last week's report to your email. It includes 12 entries for Mom and 8 entries for Dad."
+Alexa: "I'll send last week's report to your email with a secure link. It includes 12 entries for Mom and 8 entries for Dad."
 ```
 
 ### Correction
@@ -549,10 +574,13 @@ Alexa: "You're all set. You can start logging by saying things like 'Mom's blood
 
 | Question | Resolution |
 |----------|------------|
-| Account linking required? | No - voice-based email setup with verification code |
+| Account linking required? | No - try Alexa permissions first, fallback to voice verification |
 | How is household ID derived? | SHA-256 hash of Alexa user ID |
 | Threshold defaults? | Medical standard ranges defined in spec |
 | Config without web forms? | Voice-based setup commands |
 | Timezone source? | Alexa Device Settings API |
 | TTL vs report conflict? | Minimum 30-day retention, warn if data deleted |
 | Write failure handling? | Session retry + CloudWatch logging for recovery |
+| Report delivery security? | S3 signed URLs (24hr expiry) instead of email attachments |
+| One-shot confirmation? | Brief but always includes parsed values for verification |
+| High-severity event attribution? | Falls/seizures require explicit name confirmation |
