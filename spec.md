@@ -462,14 +462,24 @@ On first invocation, skill guides through minimum setup:
 |-----------|------|-------------|
 | pk | String | `HOUSEHOLD#<id>` |
 | sk | String | `ENTRY#<timestamp>#<uuid>` |
-| personName | String | Who the entry is for |
+| personId | String | UUID - stable identifier for person |
+| personName | String | Display name (for convenience) |
 | entryType | String | `VITAL`, `ACTIVITY`, `SYMPTOM`, `SEIZURE` |
 | data | Map | Type-specific data (BP values, temperature, etc.) |
 | rawUtterance | String | Original spoken phrase |
 | parsedTimestamp | String (ISO8601) | When event occurred |
 | loggedTimestamp | String (ISO8601) | When logged |
+| timePrecision | String | `exact`, `period`, or `approximate` |
 | keywords | List<String> | Extracted symptom keywords |
 | ttl | Number | Unix timestamp for auto-deletion |
+
+#### GSI: PersonTimeIndex
+| Key | Attribute |
+|-----|-----------|
+| Partition Key | `personId` |
+| Sort Key | `parsedTimestamp` |
+
+Enables efficient queries: "Get all entries for Mom in the last week"
 
 ### Table: CareLog-Config
 | Attribute | Type | Description |
@@ -495,6 +505,7 @@ On first invocation, skill guides through minimum setup:
 #### PERSON Record Structure
 ```json
 {
+  "personId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "name": "Mom",
   "aliases": ["Mother", "Mary"],
   "thresholds": {
@@ -510,6 +521,7 @@ On first invocation, skill guides through minimum setup:
   }
 }
 ```
+Note: `personId` is generated once when person is added; `name` can be changed without affecting data integrity.
 
 #### EMAIL_VERIFY Record Structure (Temporary)
 ```json
@@ -613,6 +625,33 @@ Alexa: "You're all set. You can start logging by saying things like 'Mom's blood
 
 2. **App Card Form Hosting (Future):** When ready, S3 static site vs Lambda-backed forms?
 
+## Implementation Requirements (from Codex Review)
+
+### Must Have Before Implementation
+
+1. **Alexa Interaction Model:** Define intents, slots, slot types, and sample utterances. Include specialized slots for vitals, dates/times, person names, and email addresses.
+
+2. **Person Identity:** Use `personId` (UUID) as stable identifier, with display name + aliases. Prevents issues with renames and case sensitivity ("Mom" vs "mom").
+
+3. **DynamoDB GSI:** Add Global Secondary Index for `personId` + `parsedTimestamp` to enable efficient queries for reports and "last entry for Mom".
+
+4. **Async Report Generation:** Use SQS/Step Functions with Alexa progressive response to avoid Lambda timeout issues during PDF generation.
+
+5. **PHI Logging Fix:** Do NOT log full entry data to CloudWatch on write failures. Use redacted logs with error IDs only. Store failed entries in a secure recovery table instead.
+
+6. **GDPR Data Export:** Add JSON/CSV export option for data portability (PDF alone doesn't meet GDPR requirements).
+
+### Clarifications Needed
+
+| Issue | Resolution |
+|-------|------------|
+| One-shot follow-up prompts | One-shot that needs clarification opens a session (this is acceptable) |
+| Fuzzy time ranges | Store anchor time (e.g., 9am for "this morning") + `timePrecision: "period"` flag |
+| Email at setup | Make optional - allow logging without email configured |
+| Verification policy | Max 3 attempts, 10-min cooldown, 15-min code expiry |
+| Delete scope | "Delete last entry" = last entry for current person in session |
+| Immediate deletion | User-requested deletion is immediate (not TTL-based) |
+
 ## Resolved Design Decisions
 
 | Question | Resolution |
@@ -629,3 +668,7 @@ Alexa: "You're all set. You can start logging by saying things like 'Mom's blood
 | High-severity event attribution? | Falls/seizures require explicit name confirmation |
 | Medical device disclaimer? | Required at first-run, in reports, and with threshold warnings |
 | GDPR/CCPA compliance? | "Delete all my data" and per-person deletion commands |
+| Person identity stability? | Use UUID `personId` as key; name is mutable display field (Codex) |
+| Query efficiency? | GSI on `personId` + `parsedTimestamp` for reports (Codex) |
+| PHI in logs? | Redact - use error IDs only, no full entry data in CloudWatch (Codex) |
+| Data export format? | JSON/CSV for GDPR portability, PDF for readability (Codex) |
