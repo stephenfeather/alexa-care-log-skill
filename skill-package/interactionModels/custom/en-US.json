@@ -1,0 +1,802 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "care log",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "LogBloodPressureIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "systolic",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "diastolic",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "pulse",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "timeExpression",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "{person} blood pressure is {systolic} over {diastolic}",
+            "{person} blood pressure {systolic} over {diastolic}",
+            "{person}'s blood pressure is {systolic} over {diastolic}",
+            "{person}'s blood pressure {systolic} over {diastolic}",
+            "blood pressure {systolic} over {diastolic} for {person}",
+            "blood pressure is {systolic} over {diastolic}",
+            "blood pressure {systolic} over {diastolic}",
+            "{systolic} over {diastolic}",
+            "{person} blood pressure is {systolic} over {diastolic} pulse {pulse}",
+            "{person}'s blood pressure is {systolic} over {diastolic} pulse {pulse}",
+            "blood pressure {systolic} over {diastolic} pulse {pulse}",
+            "{systolic} over {diastolic} pulse {pulse}",
+            "{person} b p is {systolic} over {diastolic}",
+            "{person}'s b p is {systolic} over {diastolic}",
+            "b p {systolic} over {diastolic}",
+            "log {person}'s blood pressure as {systolic} over {diastolic}",
+            "log blood pressure {systolic} over {diastolic}",
+            "record {person}'s blood pressure {systolic} over {diastolic}",
+            "{person} blood pressure was {systolic} over {diastolic} at {timeExpression}",
+            "blood pressure was {systolic} over {diastolic} at {timeExpression}"
+          ]
+        },
+        {
+          "name": "LogTemperatureIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "temperature",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "timeExpression",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "{person} temperature is {temperature}",
+            "{person}'s temperature is {temperature}",
+            "{person} temperature {temperature}",
+            "{person}'s temperature {temperature}",
+            "temperature is {temperature}",
+            "temperature {temperature}",
+            "{person} temp is {temperature}",
+            "{person}'s temp is {temperature}",
+            "temp is {temperature}",
+            "temp {temperature}",
+            "{person} has a temperature of {temperature}",
+            "{person} has a temp of {temperature}",
+            "log {person}'s temperature as {temperature}",
+            "log temperature {temperature}",
+            "record temperature {temperature}",
+            "{person}'s temperature was {temperature} at {timeExpression}",
+            "temperature was {temperature} at {timeExpression}",
+            "{temperature} degrees",
+            "{person} is {temperature} degrees"
+          ]
+        },
+        {
+          "name": "LogOxygenIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "spo2",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "oxygenSource",
+              "type": "OxygenSourceType"
+            },
+            {
+              "name": "timeExpression",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "{person} oxygen is {spo2} percent",
+            "{person}'s oxygen is {spo2} percent",
+            "{person} oxygen {spo2} percent",
+            "{person}'s oxygen {spo2} percent",
+            "oxygen is {spo2} percent",
+            "oxygen {spo2} percent",
+            "{person} o2 is {spo2}",
+            "{person}'s o2 is {spo2}",
+            "o2 is {spo2}",
+            "{person} spo2 is {spo2}",
+            "{person}'s spo2 is {spo2}",
+            "spo2 is {spo2}",
+            "{person} oxygen is {spo2} percent on {oxygenSource}",
+            "{person}'s oxygen is {spo2} percent on {oxygenSource}",
+            "oxygen is {spo2} percent on {oxygenSource}",
+            "{spo2} percent on {oxygenSource}",
+            "log {person}'s oxygen as {spo2} percent",
+            "log oxygen {spo2} percent",
+            "{person}'s oxygen was {spo2} at {timeExpression}"
+          ]
+        },
+        {
+          "name": "LogHeartRateIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "heartRate",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "timeExpression",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "{person} heart rate is {heartRate}",
+            "{person}'s heart rate is {heartRate}",
+            "{person} heart rate {heartRate}",
+            "{person}'s heart rate {heartRate}",
+            "heart rate is {heartRate}",
+            "heart rate {heartRate}",
+            "{person} pulse is {heartRate}",
+            "{person}'s pulse is {heartRate}",
+            "pulse is {heartRate}",
+            "pulse {heartRate}",
+            "log {person}'s heart rate as {heartRate}",
+            "log heart rate {heartRate}",
+            "log pulse {heartRate}",
+            "{person}'s pulse was {heartRate} at {timeExpression}"
+          ]
+        },
+        {
+          "name": "LogActivityIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "activity",
+              "type": "ActivityType"
+            },
+            {
+              "name": "timeExpression",
+              "type": "TimeExpressionType"
+            },
+            {
+              "name": "notes",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "{person} {activity}",
+            "{person} had {activity}",
+            "{person} ate {activity}",
+            "log that {person} {activity}",
+            "log that {person} had {activity}",
+            "{person} {activity} at {timeExpression}",
+            "log that {person} {activity} at {timeExpression}",
+            "{person} went to the {activity}",
+            "{person} took a {activity}",
+            "{person} had a {activity}",
+            "{person} got a {activity}",
+            "{person} received a {activity}",
+            "record {person} {activity}",
+            "{activity} for {person}",
+            "{person} is {activity}",
+            "{person} was {activity}"
+          ]
+        },
+        {
+          "name": "LogSymptomIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "symptom",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "{person} has {symptom}",
+            "{person} is {symptom}",
+            "{person} feels {symptom}",
+            "{person} is feeling {symptom}",
+            "{person} complained of {symptom}",
+            "{person} said {symptom}",
+            "{person} mentioned {symptom}",
+            "{person} {symptom}",
+            "log that {person} has {symptom}",
+            "log that {person} is {symptom}",
+            "record {symptom} for {person}",
+            "{symptom}",
+            "log {symptom}"
+          ]
+        },
+        {
+          "name": "LogSeizureIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "timeExpression",
+              "type": "TimeExpressionType"
+            }
+          ],
+          "samples": [
+            "{person} had a seizure",
+            "{person} is having a seizure",
+            "{person} had a seizure at {timeExpression}",
+            "log seizure for {person}",
+            "record seizure for {person}",
+            "seizure",
+            "{person} seized",
+            "{person} is seizing"
+          ]
+        },
+        {
+          "name": "SeizureDurationIntent",
+          "slots": [
+            {
+              "name": "duration",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "durationUnit",
+              "type": "DurationUnitType"
+            }
+          ],
+          "samples": [
+            "{duration} {durationUnit}",
+            "about {duration} {durationUnit}",
+            "around {duration} {durationUnit}",
+            "approximately {duration} {durationUnit}",
+            "it lasted {duration} {durationUnit}",
+            "lasted {duration} {durationUnit}"
+          ]
+        },
+        {
+          "name": "SeizureSeverityIntent",
+          "slots": [
+            {
+              "name": "severity",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "samples": [
+            "{severity}",
+            "a {severity}",
+            "about a {severity}",
+            "severity {severity}",
+            "it was a {severity}"
+          ]
+        },
+        {
+          "name": "SetPersonContextIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            }
+          ],
+          "samples": [
+            "{person}",
+            "for {person}",
+            "logging for {person}",
+            "it's for {person}",
+            "this is for {person}",
+            "switch to {person}",
+            "change to {person}"
+          ]
+        },
+        {
+          "name": "AddPersonIntent",
+          "slots": [
+            {
+              "name": "personName",
+              "type": "AMAZON.FirstName"
+            }
+          ],
+          "samples": [
+            "add a person named {personName}",
+            "add {personName}",
+            "add person {personName}",
+            "create person {personName}",
+            "new person {personName}",
+            "add {personName} to the household"
+          ]
+        },
+        {
+          "name": "AddAliasIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "alias",
+              "type": "AMAZON.FirstName"
+            }
+          ],
+          "samples": [
+            "{person} can also be called {alias}",
+            "{person} is also known as {alias}",
+            "add alias {alias} for {person}",
+            "add {alias} as an alias for {person}",
+            "{person} goes by {alias}",
+            "call {person} {alias} too"
+          ]
+        },
+        {
+          "name": "SetPrimaryPersonIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            }
+          ],
+          "samples": [
+            "make {person} the primary person",
+            "set {person} as primary",
+            "set primary to {person}",
+            "{person} is the primary person",
+            "default to {person}"
+          ]
+        },
+        {
+          "name": "SetEmailIntent",
+          "slots": [
+            {
+              "name": "email",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "set my email to {email}",
+            "my email is {email}",
+            "use {email} for reports",
+            "send reports to {email}",
+            "change email to {email}",
+            "update email to {email}",
+            "set email"
+          ]
+        },
+        {
+          "name": "VerifyEmailIntent",
+          "slots": [
+            {
+              "name": "code",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "my code is {code}",
+            "the code is {code}",
+            "verification code {code}",
+            "code {code}",
+            "{code}"
+          ]
+        },
+        {
+          "name": "ResendVerificationIntent",
+          "slots": [],
+          "samples": [
+            "resend code",
+            "resend verification code",
+            "send another code",
+            "send the code again",
+            "new code"
+          ]
+        },
+        {
+          "name": "SetThresholdIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            },
+            {
+              "name": "vitalType",
+              "type": "VitalTypeSlot"
+            },
+            {
+              "name": "threshold",
+              "type": "ThresholdType"
+            },
+            {
+              "name": "value",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "value2",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "samples": [
+            "set {person}'s normal {vitalType} to {value} over {value2}",
+            "set {person}'s {threshold} {vitalType} to {value}",
+            "set {person}'s {vitalType} {threshold} to {value}",
+            "{person}'s normal {vitalType} is {value} over {value2}",
+            "{person}'s normal {vitalType} is {value}",
+            "set {threshold} {vitalType} warning to {value} for {person}"
+          ]
+        },
+        {
+          "name": "SetTemperatureUnitIntent",
+          "slots": [
+            {
+              "name": "unit",
+              "type": "TemperatureUnitType"
+            }
+          ],
+          "samples": [
+            "use {unit} for temperature",
+            "set temperature to {unit}",
+            "switch to {unit}",
+            "use {unit}"
+          ]
+        },
+        {
+          "name": "SetVerbosityIntent",
+          "slots": [
+            {
+              "name": "verbosity",
+              "type": "VerbosityType"
+            }
+          ],
+          "samples": [
+            "use {verbosity} confirmations",
+            "set confirmations to {verbosity}",
+            "switch to {verbosity} mode",
+            "{verbosity} confirmations",
+            "{verbosity} mode"
+          ]
+        },
+        {
+          "name": "SetRetentionIntent",
+          "slots": [
+            {
+              "name": "duration",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "unit",
+              "type": "RetentionUnitType"
+            }
+          ],
+          "samples": [
+            "keep logs for {duration} {unit}",
+            "set retention to {duration} {unit}",
+            "retain data for {duration} {unit}",
+            "save data for {duration} {unit}"
+          ]
+        },
+        {
+          "name": "GetSettingsIntent",
+          "slots": [],
+          "samples": [
+            "what are my settings",
+            "show my settings",
+            "list settings",
+            "read settings",
+            "tell me my settings",
+            "current settings",
+            "show settings"
+          ]
+        },
+        {
+          "name": "SendReportIntent",
+          "slots": [
+            {
+              "name": "timeRange",
+              "type": "TimeRangeType"
+            }
+          ],
+          "samples": [
+            "send {timeRange} report",
+            "send the {timeRange} report",
+            "send me {timeRange} report",
+            "email {timeRange} report",
+            "email me {timeRange} report",
+            "send a report for {timeRange}",
+            "report for {timeRange}",
+            "generate {timeRange} report",
+            "create {timeRange} report",
+            "send report"
+          ]
+        },
+        {
+          "name": "DeleteLastEntryIntent",
+          "slots": [],
+          "samples": [
+            "delete last entry",
+            "delete the last entry",
+            "remove last entry",
+            "undo last entry",
+            "delete that",
+            "remove that",
+            "undo that",
+            "that was wrong"
+          ]
+        },
+        {
+          "name": "ModifyLastEntryIntent",
+          "slots": [
+            {
+              "name": "newValue",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "oldValue",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "samples": [
+            "that was wrong it was {newValue}",
+            "change it to {newValue}",
+            "it was actually {newValue}",
+            "correct that to {newValue}",
+            "it should be {newValue}",
+            "change {oldValue} to {newValue}",
+            "it was {newValue} not {oldValue}"
+          ]
+        },
+        {
+          "name": "DeleteAllDataIntent",
+          "slots": [],
+          "samples": [
+            "delete all my data",
+            "delete all data",
+            "erase all my data",
+            "remove all my data",
+            "clear all data"
+          ]
+        },
+        {
+          "name": "DeletePersonDataIntent",
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName"
+            }
+          ],
+          "samples": [
+            "delete all data for {person}",
+            "delete {person}'s data",
+            "remove all data for {person}",
+            "erase {person}'s data",
+            "remove {person}"
+          ]
+        },
+        {
+          "name": "ExportDataIntent",
+          "slots": [],
+          "samples": [
+            "send me all my data",
+            "export my data",
+            "export all data",
+            "download my data",
+            "get my data"
+          ]
+        },
+        {
+          "name": "SkipIntent",
+          "slots": [],
+          "samples": [
+            "skip",
+            "skip this",
+            "skip that",
+            "never mind",
+            "not now",
+            "later"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "ActivityType",
+          "values": [
+            {"name": {"value": "breakfast", "synonyms": ["morning meal"]}},
+            {"name": {"value": "lunch", "synonyms": ["midday meal"]}},
+            {"name": {"value": "dinner", "synonyms": ["supper", "evening meal"]}},
+            {"name": {"value": "snack", "synonyms": ["light meal"]}},
+            {"name": {"value": "meal", "synonyms": ["food", "eating"]}},
+            {"name": {"value": "bathroom", "synonyms": ["restroom", "toilet", "potty"]}},
+            {"name": {"value": "shower", "synonyms": ["showered"]}},
+            {"name": {"value": "bath", "synonyms": ["bathing", "bathed"]}},
+            {"name": {"value": "sleep", "synonyms": ["sleeping", "nap", "napping", "rest", "resting"]}},
+            {"name": {"value": "woke up", "synonyms": ["waking", "got up", "awake"]}},
+            {"name": {"value": "dressing", "synonyms": ["dressed", "getting dressed", "changed clothes"]}},
+            {"name": {"value": "fall", "synonyms": ["fell", "falling", "fallen"]}},
+            {"name": {"value": "walk", "synonyms": ["walking", "walked"]}},
+            {"name": {"value": "exercise", "synonyms": ["exercising", "exercised", "physical therapy"]}},
+            {"name": {"value": "visitor", "synonyms": ["visitors", "guest", "company"]}},
+            {"name": {"value": "phone call", "synonyms": ["call", "called", "phone"]}},
+            {"name": {"value": "medication", "synonyms": ["medicine", "meds", "pills", "took medication"]}},
+            {"name": {"value": "doctor visit", "synonyms": ["doctor", "appointment", "checkup"]}},
+            {"name": {"value": "confused", "synonyms": ["confusion", "disoriented"]}},
+            {"name": {"value": "agitated", "synonyms": ["agitation", "upset", "anxious"]}}
+          ]
+        },
+        {
+          "name": "OxygenSourceType",
+          "values": [
+            {"name": {"value": "room air", "synonyms": ["ambient air", "no oxygen"]}},
+            {"name": {"value": "one liter", "synonyms": ["1 liter", "one l"]}},
+            {"name": {"value": "two liters", "synonyms": ["2 liters", "two l"]}},
+            {"name": {"value": "three liters", "synonyms": ["3 liters", "three l"]}},
+            {"name": {"value": "four liters", "synonyms": ["4 liters", "four l"]}},
+            {"name": {"value": "five liters", "synonyms": ["5 liters", "five l"]}},
+            {"name": {"value": "nasal cannula", "synonyms": ["cannula"]}},
+            {"name": {"value": "mask", "synonyms": ["oxygen mask", "face mask"]}}
+          ]
+        },
+        {
+          "name": "TimeExpressionType",
+          "values": [
+            {"name": {"value": "this morning"}},
+            {"name": {"value": "this afternoon"}},
+            {"name": {"value": "this evening"}},
+            {"name": {"value": "tonight"}},
+            {"name": {"value": "last night"}},
+            {"name": {"value": "yesterday"}},
+            {"name": {"value": "yesterday morning"}},
+            {"name": {"value": "yesterday afternoon"}},
+            {"name": {"value": "yesterday evening"}}
+          ]
+        },
+        {
+          "name": "VitalTypeSlot",
+          "values": [
+            {"name": {"value": "blood pressure", "synonyms": ["bp", "b p"]}},
+            {"name": {"value": "temperature", "synonyms": ["temp"]}},
+            {"name": {"value": "oxygen", "synonyms": ["o2", "spo2", "oxygen saturation"]}},
+            {"name": {"value": "heart rate", "synonyms": ["pulse", "heart beat"]}},
+            {"name": {"value": "systolic", "synonyms": ["top number"]}},
+            {"name": {"value": "diastolic", "synonyms": ["bottom number"]}}
+          ]
+        },
+        {
+          "name": "ThresholdType",
+          "values": [
+            {"name": {"value": "high", "synonyms": ["upper", "maximum", "max"]}},
+            {"name": {"value": "low", "synonyms": ["lower", "minimum", "min"]}},
+            {"name": {"value": "normal", "synonyms": ["typical", "usual"]}}
+          ]
+        },
+        {
+          "name": "TemperatureUnitType",
+          "values": [
+            {"name": {"value": "fahrenheit", "synonyms": ["f", "degrees fahrenheit"]}},
+            {"name": {"value": "celsius", "synonyms": ["c", "centigrade", "degrees celsius"]}}
+          ]
+        },
+        {
+          "name": "VerbosityType",
+          "values": [
+            {"name": {"value": "brief", "synonyms": ["short", "quick", "simple"]}},
+            {"name": {"value": "full", "synonyms": ["detailed", "verbose", "complete"]}}
+          ]
+        },
+        {
+          "name": "RetentionUnitType",
+          "values": [
+            {"name": {"value": "days", "synonyms": ["day"]}},
+            {"name": {"value": "weeks", "synonyms": ["week"]}},
+            {"name": {"value": "months", "synonyms": ["month"]}},
+            {"name": {"value": "years", "synonyms": ["year"]}}
+          ]
+        },
+        {
+          "name": "TimeRangeType",
+          "values": [
+            {"name": {"value": "today's", "synonyms": ["today"]}},
+            {"name": {"value": "yesterday's", "synonyms": ["yesterday"]}},
+            {"name": {"value": "this week's", "synonyms": ["this week"]}},
+            {"name": {"value": "last week's", "synonyms": ["last week", "past week"]}},
+            {"name": {"value": "this month's", "synonyms": ["this month"]}},
+            {"name": {"value": "last month's", "synonyms": ["last month", "past month"]}},
+            {"name": {"value": "past three days", "synonyms": ["last three days", "past 3 days"]}},
+            {"name": {"value": "past seven days", "synonyms": ["last seven days", "past 7 days"]}}
+          ]
+        },
+        {
+          "name": "DurationUnitType",
+          "values": [
+            {"name": {"value": "seconds", "synonyms": ["second", "sec", "secs"]}},
+            {"name": {"value": "minutes", "synonyms": ["minute", "min", "mins"]}}
+          ]
+        }
+      ]
+    },
+    "dialog": {
+      "intents": [
+        {
+          "name": "LogSeizureIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "person",
+              "type": "AMAZON.FirstName",
+              "confirmationRequired": true,
+              "elicitationRequired": true,
+              "prompts": {
+                "confirmation": "Confirm.Slot.Person",
+                "elicitation": "Elicit.Slot.Person"
+              }
+            }
+          ]
+        }
+      ],
+      "delegationStrategy": "SKILL_RESPONSE"
+    },
+    "prompts": [
+      {
+        "id": "Confirm.Slot.Person",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "I heard a seizure. Is this for {person}?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Slot.Person",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Who had the seizure?"
+          }
+        ]
+      }
+    ]
+  }
+}

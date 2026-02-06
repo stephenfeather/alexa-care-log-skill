@@ -1,0 +1,165 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Care Log - Alexa Medical Logger Skill
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.11
+    Architectures:
+      - x86_64
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - prod
+  SESFromEmail:
+    Type: String
+    Description: Verified SES sender email address
+    Default: noreply@example.com
+
+Resources:
+  # Lambda Function
+  CareLogFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub care-log-skill-${Environment}
+      CodeUri: src/
+      Handler: handler.handler
+      Description: Care Log Alexa Skill Handler
+      Environment:
+        Variables:
+          ENTRIES_TABLE: !Ref EntriesTable
+          CONFIG_TABLE: !Ref ConfigTable
+          REPORTS_BUCKET: !Ref ReportsBucket
+          SES_FROM_EMAIL: !Ref SESFromEmail
+          ENVIRONMENT: !Ref Environment
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref EntriesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ConfigTable
+        - S3CrudPolicy:
+            BucketName: !Ref ReportsBucket
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - ses:SendEmail
+                - ses:SendRawEmail
+              Resource: '*'
+      Events:
+        AlexaSkillEvent:
+          Type: AlexaSkill
+
+  # DynamoDB Table for Log Entries
+  EntriesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub CareLog-Entries-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+        - AttributeName: personId
+          AttributeType: S
+        - AttributeName: parsedTimestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: PersonTimeIndex
+          KeySchema:
+            - AttributeName: personId
+              KeyType: HASH
+            - AttributeName: parsedTimestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  # DynamoDB Table for Configuration
+  ConfigTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub CareLog-Config-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  # S3 Bucket for PDF Reports
+  ReportsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub care-log-reports-${Environment}-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: DeleteOldReports
+            Status: Enabled
+            ExpirationInDays: 7
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - '*'
+            AllowedMethods:
+              - GET
+            AllowedOrigins:
+              - '*'
+            MaxAge: 3600
+
+Outputs:
+  CareLogFunction:
+    Description: Care Log Lambda Function ARN
+    Value: !GetAtt CareLogFunction.Arn
+
+  CareLogFunctionIamRole:
+    Description: IAM Role for Care Log Lambda
+    Value: !GetAtt CareLogFunctionRole.Arn
+
+  EntriesTableName:
+    Description: DynamoDB Entries Table Name
+    Value: !Ref EntriesTable
+
+  ConfigTableName:
+    Description: DynamoDB Config Table Name
+    Value: !Ref ConfigTable
+
+  ReportsBucketName:
+    Description: S3 Reports Bucket Name
+    Value: !Ref ReportsBucket

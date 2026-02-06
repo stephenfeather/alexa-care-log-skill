@@ -212,3 +212,4 @@ thoughts/
 plans/
 .tldr/
 .tldrignore
+__pycache__/
