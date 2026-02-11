@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: Care Log - Alexa Medical Logger Skill
+Description: Care Log - Alexa Medical Logger Skill v0.9.0-beta
 
 Globals:
   Function:
@@ -38,6 +38,7 @@ Resources:
           REPORTS_BUCKET: !Ref ReportsBucket
           SES_FROM_EMAIL: !Ref SESFromEmail
           ENVIRONMENT: !Ref Environment
+          SKILL_VERSION: 0.9.0-beta
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref EntriesTable
