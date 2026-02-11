@@ -9,9 +9,9 @@ from ask_sdk_core.dispatch_components import (
 from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_model import Response
 
-from ..services.dynamodb import DynamoDBService
-from ..models.config import HouseholdConfig
-from ..utils.responses import ResponseBuilder
+from services.dynamodb import DynamoDBService
+from models.config import HouseholdConfig
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 
@@ -92,15 +92,30 @@ class RetryWriteInterceptor(AbstractResponseInterceptor):
 
 
 class ErrorHandler(AbstractExceptionHandler):
-    """Catch-all error handler."""
+    """Catch-all error handler with detailed logging."""
 
     def can_handle(self, handler_input: HandlerInput, exception: Exception) -> bool:
         """Handle all exceptions."""
         return True
 
     def handle(self, handler_input: HandlerInput, exception: Exception) -> Response:
-        """Return a friendly error message."""
-        logger.error(f"Error: {type(exception).__name__}: {exception}")
+        """Return a friendly error message and log full context."""
+        import traceback
+
+        # Get request context
+        request = handler_input.request_envelope.request
+        request_type = request.object_type
+        intent_name = None
+
+        if hasattr(request, "intent") and request.intent:
+            intent_name = request.intent.name
+
+        # Log detailed error info
+        logger.error(
+            f"Error: {type(exception).__name__}: {exception} | "
+            f"Request: {request_type} | Intent: {intent_name}"
+        )
+        logger.error(f"Traceback: {traceback.format_exc()}")
 
         response_builder = ResponseBuilder()
         speak_output = response_builder.error_generic()

@@ -52,28 +52,24 @@
             },
             {
               "name": "timeExpression",
-              "type": "AMAZON.TIME"
+              "type": "TimeExpressionType"
             }
           ],
           "samples": [
             "{person} blood pressure is {systolic} over {diastolic}",
             "{person} blood pressure {systolic} over {diastolic}",
-            "{person}'s blood pressure is {systolic} over {diastolic}",
-            "{person}'s blood pressure {systolic} over {diastolic}",
             "blood pressure {systolic} over {diastolic} for {person}",
             "blood pressure is {systolic} over {diastolic}",
             "blood pressure {systolic} over {diastolic}",
             "{systolic} over {diastolic}",
             "{person} blood pressure is {systolic} over {diastolic} pulse {pulse}",
-            "{person}'s blood pressure is {systolic} over {diastolic} pulse {pulse}",
             "blood pressure {systolic} over {diastolic} pulse {pulse}",
             "{systolic} over {diastolic} pulse {pulse}",
             "{person} b p is {systolic} over {diastolic}",
-            "{person}'s b p is {systolic} over {diastolic}",
             "b p {systolic} over {diastolic}",
-            "log {person}'s blood pressure as {systolic} over {diastolic}",
             "log blood pressure {systolic} over {diastolic}",
-            "record {person}'s blood pressure {systolic} over {diastolic}",
+            "log blood pressure {systolic} over {diastolic} for {person}",
+            "record blood pressure {systolic} over {diastolic} for {person}",
             "{person} blood pressure was {systolic} over {diastolic} at {timeExpression}",
             "blood pressure was {systolic} over {diastolic} at {timeExpression}"
           ]
@@ -91,26 +87,26 @@
             },
             {
               "name": "timeExpression",
-              "type": "AMAZON.TIME"
+              "type": "TimeExpressionType"
             }
           ],
           "samples": [
             "{person} temperature is {temperature}",
-            "{person}'s temperature is {temperature}",
             "{person} temperature {temperature}",
-            "{person}'s temperature {temperature}",
             "temperature is {temperature}",
             "temperature {temperature}",
             "{person} temp is {temperature}",
-            "{person}'s temp is {temperature}",
             "temp is {temperature}",
             "temp {temperature}",
             "{person} has a temperature of {temperature}",
+            "{person} had a temperature of {temperature}",
             "{person} has a temp of {temperature}",
-            "log {person}'s temperature as {temperature}",
+            "{person} had a temp of {temperature}",
             "log temperature {temperature}",
+            "log temperature {temperature} for {person}",
             "record temperature {temperature}",
-            "{person}'s temperature was {temperature} at {timeExpression}",
+            "record temperature {temperature} for {person}",
+            "{person} temperature was {temperature} at {timeExpression}",
             "temperature was {temperature} at {timeExpression}",
             "{temperature} degrees",
             "{person} is {temperature} degrees"
@@ -124,7 +120,7 @@
               "type": "AMAZON.FirstName"
             },
             {
-              "name": "spo2",
+              "name": "oxygenLevel",
               "type": "AMAZON.NUMBER"
             },
             {
@@ -133,29 +129,20 @@
             },
             {
               "name": "timeExpression",
-              "type": "AMAZON.TIME"
+              "type": "TimeExpressionType"
             }
           ],
           "samples": [
-            "{person} oxygen is {spo2} percent",
-            "{person}'s oxygen is {spo2} percent",
-            "{person} oxygen {spo2} percent",
-            "{person}'s oxygen {spo2} percent",
-            "oxygen is {spo2} percent",
-            "oxygen {spo2} percent",
-            "{person} o2 is {spo2}",
-            "{person}'s o2 is {spo2}",
-            "o2 is {spo2}",
-            "{person} spo2 is {spo2}",
-            "{person}'s spo2 is {spo2}",
-            "spo2 is {spo2}",
-            "{person} oxygen is {spo2} percent on {oxygenSource}",
-            "{person}'s oxygen is {spo2} percent on {oxygenSource}",
-            "oxygen is {spo2} percent on {oxygenSource}",
-            "{spo2} percent on {oxygenSource}",
-            "log {person}'s oxygen as {spo2} percent",
-            "log oxygen {spo2} percent",
-            "{person}'s oxygen was {spo2} at {timeExpression}"
+            "{person} oxygen is {oxygenLevel} percent",
+            "{person} oxygen {oxygenLevel} percent",
+            "oxygen is {oxygenLevel} percent",
+            "oxygen {oxygenLevel} percent",
+            "{person} oxygen is {oxygenLevel} percent on {oxygenSource}",
+            "oxygen is {oxygenLevel} percent on {oxygenSource}",
+            "{oxygenLevel} percent on {oxygenSource}",
+            "log oxygen {oxygenLevel} percent",
+            "log oxygen {oxygenLevel} percent for {person}",
+            "{person} oxygen was {oxygenLevel} at {timeExpression}"
           ]
         },
         {
@@ -171,24 +158,22 @@
             },
             {
               "name": "timeExpression",
-              "type": "AMAZON.TIME"
+              "type": "TimeExpressionType"
             }
           ],
           "samples": [
             "{person} heart rate is {heartRate}",
-            "{person}'s heart rate is {heartRate}",
             "{person} heart rate {heartRate}",
-            "{person}'s heart rate {heartRate}",
             "heart rate is {heartRate}",
             "heart rate {heartRate}",
             "{person} pulse is {heartRate}",
-            "{person}'s pulse is {heartRate}",
             "pulse is {heartRate}",
             "pulse {heartRate}",
-            "log {person}'s heart rate as {heartRate}",
             "log heart rate {heartRate}",
+            "log heart rate {heartRate} for {person}",
             "log pulse {heartRate}",
-            "{person}'s pulse was {heartRate} at {timeExpression}"
+            "log pulse {heartRate} for {person}",
+            "{person} pulse was {heartRate} at {timeExpression}"
           ]
         },
         {
@@ -243,18 +228,9 @@
             }
           ],
           "samples": [
-            "{person} has {symptom}",
-            "{person} is {symptom}",
-            "{person} feels {symptom}",
-            "{person} is feeling {symptom}",
-            "{person} complained of {symptom}",
-            "{person} said {symptom}",
-            "{person} mentioned {symptom}",
-            "{person} {symptom}",
-            "log that {person} has {symptom}",
-            "log that {person} is {symptom}",
-            "record {symptom} for {person}",
-            "{symptom}",
+            "log symptom {symptom}",
+            "record symptom {symptom}",
+            "feeling {symptom}",
             "log {symptom}"
           ]
         },
@@ -420,8 +396,8 @@
             "my code is {code}",
             "the code is {code}",
             "verification code {code}",
-            "code {code}",
-            "{code}"
+            "code is {code}",
+            "verify {code}"
           ]
         },
         {
@@ -455,32 +431,33 @@
               "type": "AMAZON.NUMBER"
             },
             {
-              "name": "value2",
+              "name": "maxValue",
               "type": "AMAZON.NUMBER"
             }
           ],
           "samples": [
-            "set {person}'s normal {vitalType} to {value} over {value2}",
-            "set {person}'s {threshold} {vitalType} to {value}",
-            "set {person}'s {vitalType} {threshold} to {value}",
-            "{person}'s normal {vitalType} is {value} over {value2}",
-            "{person}'s normal {vitalType} is {value}",
-            "set {threshold} {vitalType} warning to {value} for {person}"
+            "set {person} normal {vitalType} to {value} over {maxValue}",
+            "set {person} {threshold} {vitalType} to {value}",
+            "set {person} {vitalType} {threshold} to {value}",
+            "{person} normal {vitalType} is {value} over {maxValue}",
+            "{person} normal {vitalType} is {value}",
+            "set {threshold} {vitalType} warning to {value} for {person}",
+            "set normal {vitalType} to {value} for {person}"
           ]
         },
         {
           "name": "SetTemperatureUnitIntent",
           "slots": [
             {
-              "name": "unit",
+              "name": "temperatureUnit",
               "type": "TemperatureUnitType"
             }
           ],
           "samples": [
-            "use {unit} for temperature",
-            "set temperature to {unit}",
-            "switch to {unit}",
-            "use {unit}"
+            "use {temperatureUnit} for temperature",
+            "set temperature to {temperatureUnit}",
+            "switch to {temperatureUnit}",
+            "use {temperatureUnit}"
           ]
         },
         {
@@ -609,9 +586,9 @@
           ],
           "samples": [
             "delete all data for {person}",
-            "delete {person}'s data",
+            "delete {person} data",
             "remove all data for {person}",
-            "erase {person}'s data",
+            "erase {person} data",
             "remove {person}"
           ]
         },

@@ -7,11 +7,11 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..services.dynamodb import DynamoDBService
-from ..services.time_parser import TimeParser
-from ..services.report import ReportService
-from ..services.email import EmailService
-from ..utils.responses import ResponseBuilder
+from services.dynamodb import DynamoDBService
+from services.time_parser import TimeParser
+from services.report import ReportService
+from services.email import EmailService
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 

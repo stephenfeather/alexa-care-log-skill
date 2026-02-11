@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from decimal import Decimal
 from enum import Enum
 from typing import Any, Optional
 from uuid import uuid4
@@ -91,7 +92,8 @@ class VitalData:
             if self.heart_rate:
                 data["heart_rate"] = self.heart_rate
         elif self.vital_type == VitalType.TEMPERATURE:
-            data["temperature"] = self.temperature
+            # DynamoDB requires Decimal, not float
+            data["temperature"] = Decimal(str(self.temperature)) if self.temperature else None
             data["temperature_unit"] = self.temperature_unit
         elif self.vital_type == VitalType.SPO2:
             data["spo2"] = self.spo2

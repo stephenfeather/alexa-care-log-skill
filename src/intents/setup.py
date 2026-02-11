@@ -7,10 +7,10 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..models.person import Person, VitalThresholds
-from ..services.dynamodb import DynamoDBService
-from ..services.email import EmailService
-from ..utils.responses import ResponseBuilder
+from models.person import Person, VitalThresholds
+from services.dynamodb import DynamoDBService
+from services.email import EmailService
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 
@@ -39,8 +39,18 @@ class AddPersonIntentHandler(AbstractRequestHandler):
         config = session_attr.get("config", {})
         response_builder = ResponseBuilder(verbosity=config.get("verbosity", "brief"))
 
-        # Create and save person
+        # Check for duplicate
         db = DynamoDBService()
+        existing = db.get_person_by_name(household_id, name)
+        if existing:
+            return (
+                handler_input.response_builder
+                .speak(f"{name} is already in the household. Who else would you like to add?")
+                .ask("Who would you like to add?")
+                .response
+            )
+
+        # Create and save person
         person = Person(name=name)
         db.add_person(household_id, person)
 
@@ -104,6 +114,11 @@ class AddAliasIntentHandler(AbstractRequestHandler):
             )
 
         person_name = person_slot.value.strip()
+        # Strip possessive suffix if present
+        if person_name.lower().endswith("'s"):
+            person_name = person_name[:-2]
+        elif person_name.lower().endswith("'s"):  # curly apostrophe
+            person_name = person_name[:-2]
         alias = alias_slot.value.strip().title()
         household_id = session_attr.get("household_id")
 
@@ -157,6 +172,11 @@ class SetPrimaryPersonIntentHandler(AbstractRequestHandler):
             )
 
         person_name = person_slot.value.strip()
+        # Strip possessive suffix if present
+        if person_name.lower().endswith("'s"):
+            person_name = person_name[:-2]
+        elif person_name.lower().endswith("'s"):  # curly apostrophe
+            person_name = person_name[:-2]
         household_id = session_attr.get("household_id")
 
         db = DynamoDBService()
@@ -380,7 +400,7 @@ class SetThresholdIntentHandler(AbstractRequestHandler):
         vital_type_slot = slots.get("vitalType")
         threshold_slot = slots.get("threshold")
         value_slot = slots.get("value")
-        value2_slot = slots.get("value2")
+        value2_slot = slots.get("maxValue")
 
         if not person_slot or not person_slot.value:
             return (
@@ -391,6 +411,11 @@ class SetThresholdIntentHandler(AbstractRequestHandler):
             )
 
         person_name = person_slot.value.strip()
+        # Strip possessive suffix if present
+        if person_name.lower().endswith("'s"):
+            person_name = person_name[:-2]
+        elif person_name.lower().endswith("'s"):  # curly apostrophe
+            person_name = person_name[:-2]
         household_id = session_attr.get("household_id")
 
         db = DynamoDBService()
@@ -472,7 +497,7 @@ class SetTemperatureUnitIntentHandler(AbstractRequestHandler):
         session_attr = handler_input.attributes_manager.session_attributes
         slots = handler_input.request_envelope.request.intent.slots
 
-        unit_slot = slots.get("unit")
+        unit_slot = slots.get("temperatureUnit")
         if not unit_slot or not unit_slot.value:
             return (
                 handler_input.response_builder

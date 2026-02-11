@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from ..models.entry import VitalData, VitalType
+from models.entry import VitalData, VitalType
 
 
 # Medical disclaimers from spec

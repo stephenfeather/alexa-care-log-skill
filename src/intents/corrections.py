@@ -7,8 +7,8 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..services.dynamodb import DynamoDBService
-from ..utils.responses import ResponseBuilder
+from services.dynamodb import DynamoDBService
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 

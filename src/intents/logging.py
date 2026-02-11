@@ -8,13 +8,13 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..models.entry import Entry, EntryType, VitalData, VitalType, ActivityType, TimePrecision
-from ..models.person import Person
-from ..services.dynamodb import DynamoDBService
-from ..services.time_parser import TimeParser
-from ..utils.thresholds import check_thresholds
-from ..utils.keywords import extract_keywords
-from ..utils.responses import ResponseBuilder
+from models.entry import Entry, EntryType, VitalData, VitalType, ActivityType, TimePrecision
+from models.person import Person
+from services.dynamodb import DynamoDBService
+from services.time_parser import TimeParser
+from utils.thresholds import check_thresholds
+from utils.keywords import extract_keywords
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +34,11 @@ def get_person_from_context(handler_input: HandlerInput, person_name: str = None
     db = DynamoDBService()
 
     if person_name:
+        # Strip possessive suffix if present
+        if person_name.lower().endswith("'s"):
+            person_name = person_name[:-2]
+        elif person_name.lower().endswith("'s"):  # curly apostrophe
+            person_name = person_name[:-2]
         person = db.get_person_by_name(household_id, person_name)
         if person:
             # Update context
@@ -274,7 +279,7 @@ class LogOxygenIntentHandler(AbstractRequestHandler):
         config = session_attr.get("config", {})
         response_builder = ResponseBuilder(verbosity=config.get("verbosity", "brief"))
 
-        spo2_slot = slots.get("spo2")
+        spo2_slot = slots.get("oxygenLevel")
         oxygen_source_slot = slots.get("oxygenSource")
         person_slot = slots.get("person")
 

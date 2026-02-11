@@ -1,7 +1,7 @@
 """Tests for household ID derivation."""
 
 import pytest
-from src.utils.household import derive_household_id
+from utils.household import derive_household_id
 
 
 class TestDeriveHouseholdId:

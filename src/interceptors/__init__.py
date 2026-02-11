@@ -1,11 +1,11 @@
 """Request and response interceptors for Care Log."""
 
-from .request import (
+from interceptors.request import (
     LoggingRequestInterceptor,
     LoadConfigInterceptor,
     TimezoneInterceptor,
 )
-from .response import (
+from interceptors.response import (
     LoggingResponseInterceptor,
     SaveConfigInterceptor,
     ErrorHandler,

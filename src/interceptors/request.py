@@ -7,8 +7,8 @@ from ask_sdk_core.dispatch_components import AbstractRequestInterceptor
 from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_model.services.service_exception import ServiceException
 
-from ..utils.household import derive_household_id
-from ..services.dynamodb import DynamoDBService
+from utils.household import derive_household_id
+from services.dynamodb import DynamoDBService
 
 logger = logging.getLogger(__name__)
 

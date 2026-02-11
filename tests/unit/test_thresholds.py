@@ -1,9 +1,9 @@
 """Tests for vital sign threshold checking."""
 
 import pytest
-from src.utils.thresholds import check_thresholds, ThresholdWarning
-from src.models.entry import VitalData, VitalType
-from src.models.person import Person, VitalThresholds, DEFAULT_THRESHOLDS
+from utils.thresholds import check_thresholds, ThresholdWarning
+from models.entry import VitalData, VitalType
+from models.person import Person, VitalThresholds, DEFAULT_THRESHOLDS
 
 
 class TestCheckThresholds:

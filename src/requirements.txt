@@ -1,0 +1,6 @@
+# Care Log - Production Dependencies
+ask-sdk-core>=1.19.0
+ask-sdk-dynamodb-persistence-adapter>=1.19.0
+boto3>=1.34.0
+reportlab>=4.0.0
+python-dateutil>=2.8.0

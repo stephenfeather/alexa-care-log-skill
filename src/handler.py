@@ -6,15 +6,16 @@ from ask_sdk_core.skill_builder import CustomSkillBuilder
 from ask_sdk_core.api_client import DefaultApiClient
 
 # Import intent handlers
-from .intents.launch import LaunchRequestHandler, SessionEndedRequestHandler
-from .intents.builtin import (
+from intents.launch import LaunchRequestHandler, SessionEndedRequestHandler
+from intents.builtin import (
     HelpIntentHandler,
     CancelStopIntentHandler,
     FallbackIntentHandler,
     YesIntentHandler,
     NoIntentHandler,
+    CanFulfillIntentRequestHandler,
 )
-from .intents.setup import (
+from intents.setup import (
     AddPersonIntentHandler,
     AddAliasIntentHandler,
     SetPrimaryPersonIntentHandler,
@@ -28,7 +29,7 @@ from .intents.setup import (
     GetSettingsIntentHandler,
     SkipIntentHandler,
 )
-from .intents.logging import (
+from intents.logging import (
     LogBloodPressureIntentHandler,
     LogTemperatureIntentHandler,
     LogOxygenIntentHandler,
@@ -37,29 +38,29 @@ from .intents.logging import (
     LogSymptomIntentHandler,
     SetPersonContextIntentHandler,
 )
-from .intents.seizure import (
+from intents.seizure import (
     LogSeizureIntentHandler,
     SeizureDurationIntentHandler,
     SeizureSeverityIntentHandler,
 )
-from .intents.corrections import (
+from intents.corrections import (
     DeleteLastEntryIntentHandler,
     ModifyLastEntryIntentHandler,
 )
-from .intents.reports import SendReportIntentHandler
-from .intents.privacy import (
+from intents.reports import SendReportIntentHandler
+from intents.privacy import (
     DeleteAllDataIntentHandler,
     DeletePersonDataIntentHandler,
     ExportDataIntentHandler,
 )
 
 # Import interceptors
-from .interceptors.request import (
+from interceptors.request import (
     LoggingRequestInterceptor,
     LoadConfigInterceptor,
     TimezoneInterceptor,
 )
-from .interceptors.response import (
+from interceptors.response import (
     LoggingResponseInterceptor,
     SaveConfigInterceptor,
     ErrorHandler,
@@ -75,6 +76,7 @@ sb = CustomSkillBuilder(api_client=DefaultApiClient())
 # Register request handlers (order matters - first match wins)
 sb.add_request_handler(LaunchRequestHandler())
 sb.add_request_handler(SessionEndedRequestHandler())
+sb.add_request_handler(CanFulfillIntentRequestHandler())
 
 # Setup handlers
 sb.add_request_handler(AddPersonIntentHandler())

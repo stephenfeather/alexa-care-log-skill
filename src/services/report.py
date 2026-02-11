@@ -27,9 +27,9 @@ from reportlab.graphics.charts.lineplots import LinePlot
 from reportlab.graphics.charts.legends import Legend
 from reportlab.graphics.widgets.markers import makeMarker
 
-from ..models.entry import Entry, EntryType, VitalType
-from ..models.person import Person
-from ..utils.responses import DISCLAIMERS
+from models.entry import Entry, EntryType, VitalType
+from models.person import Person
+from utils.responses import DISCLAIMERS
 
 logger = logging.getLogger(__name__)
 

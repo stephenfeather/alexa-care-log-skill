@@ -4,10 +4,10 @@ import pytest
 from datetime import datetime, timedelta
 from moto import mock_aws
 
-from src.services.dynamodb import DynamoDBService
-from src.models.entry import Entry, EntryType, VitalData, VitalType, TimePrecision
-from src.models.person import Person
-from src.models.config import HouseholdConfig, EmailVerification
+from services.dynamodb import DynamoDBService
+from models.entry import Entry, EntryType, VitalData, VitalType, TimePrecision
+from models.person import Person
+from models.config import HouseholdConfig, EmailVerification
 
 
 @mock_aws

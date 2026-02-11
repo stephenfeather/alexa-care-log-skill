@@ -3,8 +3,8 @@
 import pytest
 from datetime import datetime, timedelta
 from freezegun import freeze_time
-from src.services.time_parser import TimeParser, ParsedTime
-from src.models.entry import TimePrecision
+from services.time_parser import TimeParser, ParsedTime
+from models.entry import TimePrecision
 
 
 class TestTimeParser:

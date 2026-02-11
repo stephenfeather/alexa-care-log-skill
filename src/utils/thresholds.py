@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from ..models.entry import VitalData, VitalType
-from ..models.person import Person, VitalThresholds, DEFAULT_THRESHOLDS
+from models.entry import VitalData, VitalType
+from models.person import Person, VitalThresholds, DEFAULT_THRESHOLDS
 
 
 @dataclass

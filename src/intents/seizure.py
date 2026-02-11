@@ -8,11 +8,11 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..models.entry import Entry, EntryType, SeizureData, TimePrecision
-from ..services.dynamodb import DynamoDBService
-from ..services.time_parser import TimeParser
-from ..utils.responses import ResponseBuilder
-from .logging import get_person_from_context, save_entry_with_retry
+from models.entry import Entry, EntryType, SeizureData, TimePrecision
+from services.dynamodb import DynamoDBService
+from services.time_parser import TimeParser
+from utils.responses import ResponseBuilder
+from intents.logging import get_person_from_context, save_entry_with_retry
 
 logger = logging.getLogger(__name__)
 

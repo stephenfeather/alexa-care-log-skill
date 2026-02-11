@@ -10,7 +10,7 @@ from typing import Optional
 import boto3
 from botocore.exceptions import ClientError
 
-from ..models.config import EmailVerification
+from models.config import EmailVerification
 
 logger = logging.getLogger(__name__)
 

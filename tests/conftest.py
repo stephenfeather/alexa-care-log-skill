@@ -1,10 +1,14 @@
 """Pytest fixtures for Care Log tests."""
 
 import os
+import sys
 import pytest
 import boto3
 from moto import mock_aws
 from datetime import datetime
+
+# Add src/ to path so imports work like they do in Lambda
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 # Set test environment variables
 os.environ["AWS_DEFAULT_REGION"] = "us-east-1"

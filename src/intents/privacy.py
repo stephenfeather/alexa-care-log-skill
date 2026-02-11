@@ -7,10 +7,10 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..services.dynamodb import DynamoDBService
-from ..services.report import ReportService
-from ..services.email import EmailService
-from ..utils.responses import ResponseBuilder
+from services.dynamodb import DynamoDBService
+from services.report import ReportService
+from services.email import EmailService
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +99,11 @@ class DeletePersonDataIntentHandler(AbstractRequestHandler):
             )
 
         person_name = person_slot.value.strip()
+        # Strip possessive suffix if present
+        if person_name.lower().endswith("'s"):
+            person_name = person_name[:-2]
+        elif person_name.lower().endswith("'s"):  # curly apostrophe
+            person_name = person_name[:-2]
 
         # Find person
         db = DynamoDBService()

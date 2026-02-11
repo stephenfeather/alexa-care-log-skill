@@ -8,9 +8,9 @@ import logging
 import boto3
 from boto3.dynamodb.conditions import Key, Attr
 
-from ..models.entry import Entry
-from ..models.person import Person
-from ..models.config import HouseholdConfig, EmailVerification
+from models.entry import Entry
+from models.person import Person
+from models.config import HouseholdConfig, EmailVerification
 
 logger = logging.getLogger(__name__)
 

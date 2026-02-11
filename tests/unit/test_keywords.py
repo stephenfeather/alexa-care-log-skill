@@ -1,7 +1,7 @@
 """Tests for keyword extraction."""
 
 import pytest
-from src.utils.keywords import extract_keywords, SYMPTOM_KEYWORDS
+from utils.keywords import extract_keywords, SYMPTOM_KEYWORDS
 
 
 class TestExtractKeywords:

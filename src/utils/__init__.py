@@ -1,9 +1,9 @@
 """Utility modules for Care Log."""
 
-from .household import derive_household_id
-from .thresholds import check_thresholds, ThresholdWarning
-from .keywords import extract_keywords, SYMPTOM_KEYWORDS
-from .responses import ResponseBuilder, DISCLAIMERS
+from utils.household import derive_household_id
+from utils.thresholds import check_thresholds, ThresholdWarning
+from utils.keywords import extract_keywords, SYMPTOM_KEYWORDS
+from utils.responses import ResponseBuilder, DISCLAIMERS
 
 __all__ = [
     "derive_household_id",

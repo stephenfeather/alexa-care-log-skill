@@ -7,7 +7,7 @@ from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.utils import is_intent_name
 from ask_sdk_model import Response
 
-from ..utils.responses import ResponseBuilder
+from utils.responses import ResponseBuilder
 
 logger = logging.getLogger(__name__)
 
@@ -130,3 +130,62 @@ class NoIntentHandler(AbstractRequestHandler):
             .ask("What else would you like to do?")
             .response
         )
+
+
+class CanFulfillIntentRequestHandler(AbstractRequestHandler):
+    """Handle CanFulfillIntentRequest for Name Free Interaction.
+
+    This handler responds to Alexa's queries about whether the skill
+    can handle a given intent. Required when CAN_FULFILL_INTENT_REQUEST
+    interface is enabled.
+    """
+
+    def can_handle(self, handler_input: HandlerInput) -> bool:
+        return handler_input.request_envelope.request.object_type == "CanFulfillIntentRequest"
+
+    def handle(self, handler_input: HandlerInput) -> Response:
+        from ask_sdk_model.canfulfill import CanFulfillIntent, CanFulfillIntentValues
+
+        intent_name = handler_input.request_envelope.request.intent.name
+        logger.info(f"CanFulfillIntentRequest for: {intent_name}")
+
+        # List of intents this skill can fulfill
+        supported_intents = {
+            "LogBloodPressureIntent",
+            "LogTemperatureIntent",
+            "LogOxygenIntent",
+            "LogHeartRateIntent",
+            "LogActivityIntent",
+            "LogSymptomIntent",
+            "LogSeizureIntent",
+            "SeizureDurationIntent",
+            "SeizureSeverityIntent",
+            "SetPersonContextIntent",
+            "AddPersonIntent",
+            "AddAliasIntent",
+            "SetPrimaryPersonIntent",
+            "SetEmailIntent",
+            "VerifyEmailIntent",
+            "ResendVerificationIntent",
+            "SetThresholdIntent",
+            "SetTemperatureUnitIntent",
+            "SetVerbosityIntent",
+            "SetRetentionIntent",
+            "GetSettingsIntent",
+            "SendReportIntent",
+            "DeleteLastEntryIntent",
+            "ModifyLastEntryIntent",
+            "DeleteAllDataIntent",
+            "DeletePersonDataIntent",
+            "ExportDataIntent",
+            "SkipIntent",
+        }
+
+        if intent_name in supported_intents:
+            can_fulfill_value = CanFulfillIntentValues.YES
+        else:
+            can_fulfill_value = CanFulfillIntentValues.NO
+
+        return handler_input.response_builder.set_can_fulfill_intent(
+            CanFulfillIntent(can_fulfill=can_fulfill_value)
+        ).response

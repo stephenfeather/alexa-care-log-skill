@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from dateutil import parser as dateutil_parser
 from dateutil.relativedelta import relativedelta
 
-from ..models.entry import TimePrecision
+from models.entry import TimePrecision
 
 
 @dataclass
