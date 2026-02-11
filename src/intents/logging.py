@@ -1,7 +1,7 @@
 """Logging intent handlers for vitals, activities, and symptoms."""
 
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ask_sdk_core.dispatch_components import AbstractRequestHandler
 from ask_sdk_core.handler_input import HandlerInput
@@ -557,7 +557,7 @@ class LogSymptomIntentHandler(AbstractRequestHandler):
             person_name=person.name,
             entry_type=EntryType.SYMPTOM,
             raw_utterance=symptom_text,
-            parsed_timestamp=datetime.utcnow(),
+            parsed_timestamp=datetime.now(timezone.utc),
             time_precision=TimePrecision.EXACT,
             symptom_text=symptom_text,
             keywords=keywords,

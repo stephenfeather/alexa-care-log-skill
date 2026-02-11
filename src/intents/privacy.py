@@ -257,8 +257,8 @@ class ExportDataIntentHandler(AbstractRequestHandler):
             report_service = ReportService()
 
             # Generate PDF report (comprehensive)
-            from datetime import datetime, timedelta
-            end_date = datetime.utcnow()
+            from datetime import datetime, timedelta, timezone
+            end_date = datetime.now(timezone.utc)
             # Find earliest entry
             earliest = min(entries, key=lambda e: e.parsed_timestamp)
             start_date = earliest.parsed_timestamp

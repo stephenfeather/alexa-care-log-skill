@@ -2,7 +2,7 @@
 
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional, Tuple
 from zoneinfo import ZoneInfo
 
@@ -73,7 +73,7 @@ class TimeParser:
         if not phrase:
             # No time specified, use current time
             return ParsedTime(
-                timestamp=datetime.utcnow(),
+                timestamp=datetime.now(timezone.utc),
                 precision=TimePrecision.EXACT,
                 original_phrase="",
             )
@@ -118,7 +118,7 @@ class TimeParser:
 
         # Fallback to current time
         return ParsedTime(
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc),
             precision=TimePrecision.EXACT,
             original_phrase=phrase,
         )
@@ -171,7 +171,7 @@ class TimeParser:
             match = re.search(pattern, phrase)
             if match:
                 amount = int(match.group(1))
-                now = datetime.utcnow()
+                now = datetime.now(timezone.utc)
 
                 if unit == "hours":
                     return now - timedelta(hours=amount)

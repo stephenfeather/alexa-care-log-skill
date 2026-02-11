@@ -1,7 +1,7 @@
 """Configuration models for household settings."""
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Optional
 
 
@@ -21,7 +21,7 @@ class EmailVerification:
 
     def is_expired(self) -> bool:
         """Check if the verification code has expired."""
-        return datetime.utcnow() > self.expires_at
+        return datetime.now(timezone.utc) > self.expires_at
 
     def is_rate_limited(self) -> bool:
         """Check if too many attempts have been made."""
@@ -103,7 +103,7 @@ class HouseholdConfig:
             "timezone": self.timezone,
             "setupComplete": self.setup_complete,
             "createdAt": self.created_at.isoformat(),
-            "updatedAt": datetime.utcnow().isoformat(),
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
         }
 
         if self.primary_person_id:
@@ -132,10 +132,10 @@ class HouseholdConfig:
             setup_complete=item.get("setupComplete", False),
             created_at=datetime.fromisoformat(item["createdAt"])
             if "createdAt" in item
-            else datetime.utcnow(),
+            else datetime.now(timezone.utc),
             updated_at=datetime.fromisoformat(item["updatedAt"])
             if "updatedAt" in item
-            else datetime.utcnow(),
+            else datetime.now(timezone.utc),
         )
 
     @classmethod

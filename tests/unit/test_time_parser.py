@@ -1,7 +1,7 @@
 """Tests for natural language time parsing."""
 
 import pytest
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from freezegun import freeze_time
 from services.time_parser import TimeParser, ParsedTime
 from models.entry import TimePrecision
@@ -20,7 +20,7 @@ class TestTimeParser:
         result = parser.parse("")
         assert result.precision == TimePrecision.EXACT
         # Should be within a few seconds of now
-        diff = abs((result.timestamp - datetime.utcnow()).total_seconds())
+        diff = abs((result.timestamp - datetime.now(timezone.utc)).total_seconds())
         assert diff < 5
 
     def test_none_phrase_returns_current_time(self, parser):
@@ -42,7 +42,7 @@ class TestRelativeTime:
         result = parser.parse("2 hours ago")
         assert result.precision == TimePrecision.APPROXIMATE
         # Should be approximately 2 hours before frozen time
-        expected = datetime(2024, 1, 15, 12, 0, 0)
+        expected = datetime(2024, 1, 15, 12, 0, 0, tzinfo=timezone.utc)
         diff = abs((result.timestamp - expected).total_seconds())
         assert diff < 60  # Within a minute
 
@@ -51,7 +51,7 @@ class TestRelativeTime:
         """Should parse '30 minutes ago'."""
         result = parser.parse("30 minutes ago")
         assert result.precision == TimePrecision.APPROXIMATE
-        expected = datetime(2024, 1, 15, 13, 30, 0)
+        expected = datetime(2024, 1, 15, 13, 30, 0, tzinfo=timezone.utc)
         diff = abs((result.timestamp - expected).total_seconds())
         assert diff < 60
 

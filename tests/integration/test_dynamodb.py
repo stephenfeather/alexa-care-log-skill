@@ -1,7 +1,7 @@
 """Integration tests for DynamoDB service."""
 
 import pytest
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from moto import mock_aws
 
 from services.dynamodb import DynamoDBService
@@ -137,7 +137,7 @@ class TestDynamoDBServiceEntry:
             person_name="Mom",
             entry_type=EntryType.VITAL,
             raw_utterance="120 over 80",
-            parsed_timestamp=datetime.utcnow(),
+            parsed_timestamp=datetime.now(timezone.utc),
             vital_data=VitalData(
                 vital_type=VitalType.BLOOD_PRESSURE,
                 systolic=120,
@@ -159,7 +159,7 @@ class TestDynamoDBServiceEntry:
             dynamodb_resource=dynamodb_resource,
         )
 
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc)
 
         # Create entries at different times
         for i in range(3):
@@ -196,7 +196,7 @@ class TestDynamoDBServiceEntry:
             person_name="Mom",
             entry_type=EntryType.SYMPTOM,
             raw_utterance="headache",
-            parsed_timestamp=datetime.utcnow(),
+            parsed_timestamp=datetime.now(timezone.utc),
             symptom_text="headache",
         )
         service.save_entry(entry)
@@ -228,7 +228,7 @@ class TestDynamoDBServiceEmailVerification:
         verification = EmailVerification(
             pending_email="test@example.com",
             verification_code="123456",
-            expires_at=datetime.utcnow() + timedelta(minutes=15),
+            expires_at=datetime.now(timezone.utc) + timedelta(minutes=15),
         )
         service.save_email_verification("household-123", verification)
 
@@ -248,7 +248,7 @@ class TestDynamoDBServiceEmailVerification:
         verification = EmailVerification(
             pending_email="test@example.com",
             verification_code="123456",
-            expires_at=datetime.utcnow() + timedelta(minutes=15),
+            expires_at=datetime.now(timezone.utc) + timedelta(minutes=15),
         )
         service.save_email_verification("household-123", verification)
         service.delete_email_verification("household-123")
@@ -285,7 +285,7 @@ class TestDynamoDBServiceDeleteAll:
                 person_name="Mom",
                 entry_type=EntryType.SYMPTOM,
                 raw_utterance=f"Entry {i}",
-                parsed_timestamp=datetime.utcnow(),
+                parsed_timestamp=datetime.now(timezone.utc),
             )
             service.save_entry(entry)
 

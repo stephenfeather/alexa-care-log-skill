@@ -4,7 +4,7 @@ import io
 import os
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from collections import defaultdict
 
@@ -106,7 +106,7 @@ class ReportService:
         story.append(Paragraph(f"<b>Period:</b> {date_range}", styles["Normal"]))
         story.append(
             Paragraph(
-                f"<b>Generated:</b> {datetime.utcnow().strftime('%B %d, %Y at %I:%M %p')} UTC",
+                f"<b>Generated:</b> {datetime.now(timezone.utc).strftime('%B %d, %Y at %I:%M %p')} UTC",
                 styles["Normal"],
             )
         )
@@ -412,7 +412,7 @@ class ReportService:
         Returns:
             Signed URL for the uploaded report
         """
-        timestamp = datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         key = f"reports/{household_id}/{report_type}-{timestamp}.pdf"
 
         try:
@@ -455,7 +455,7 @@ class ReportService:
             Signed URL for the uploaded JSON file
         """
         export_data = {
-            "exported_at": datetime.utcnow().isoformat(),
+            "exported_at": datetime.now(timezone.utc).isoformat(),
             "household_id": household_id,
             "persons": [
                 {
@@ -484,7 +484,7 @@ class ReportService:
         }
 
         json_bytes = json.dumps(export_data, indent=2).encode("utf-8")
-        timestamp = datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         key = f"exports/{household_id}/data-export-{timestamp}.json"
 
         try:

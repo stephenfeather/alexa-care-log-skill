@@ -5,7 +5,7 @@ import sys
 import pytest
 import boto3
 from moto import mock_aws
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Add src/ to path so imports work like they do in Lambda
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
@@ -141,7 +141,7 @@ def sample_entry(sample_household_id, sample_person):
         person_name=sample_person.name,
         entry_type=EntryType.VITAL,
         raw_utterance="120 over 80 pulse 72",
-        parsed_timestamp=datetime.utcnow(),
+        parsed_timestamp=datetime.now(timezone.utc),
         time_precision=TimePrecision.EXACT,
         vital_data=VitalData(
             vital_type=VitalType.BLOOD_PRESSURE,

@@ -1,7 +1,7 @@
 """DynamoDB service for Care Log data operations."""
 
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 import logging
 
@@ -510,5 +510,5 @@ class DynamoDBService:
             # No TTL (unlimited retention)
             return 0
 
-        expiry = datetime.utcnow() + timedelta(days=retention_days)
+        expiry = datetime.now(timezone.utc) + timedelta(days=retention_days)
         return int(expiry.timestamp())

@@ -1,7 +1,7 @@
 """Seizure logging intent handlers with multi-turn dialog."""
 
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ask_sdk_core.dispatch_components import AbstractRequestHandler
 from ask_sdk_core.handler_input import HandlerInput
@@ -197,7 +197,7 @@ class SeizureSeverityIntentHandler(AbstractRequestHandler):
             person_name=person_name,
             entry_type=EntryType.SEIZURE,
             raw_utterance=f"seizure - {duration_minutes} min, severity {severity}",
-            parsed_timestamp=datetime.utcnow(),
+            parsed_timestamp=datetime.now(timezone.utc),
             time_precision=TimePrecision.EXACT,
             seizure_data=seizure_data,
         )

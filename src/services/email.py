@@ -4,7 +4,7 @@ import os
 import random
 import string
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import boto3
@@ -55,7 +55,7 @@ class EmailService:
             EmailVerification object with code and expiry
         """
         code = self.generate_verification_code()
-        expires_at = datetime.utcnow() + timedelta(minutes=self.CODE_EXPIRY_MINUTES)
+        expires_at = datetime.now(timezone.utc) + timedelta(minutes=self.CODE_EXPIRY_MINUTES)
 
         return EmailVerification(
             pending_email=email,
